@@ -25,5 +25,5 @@ jobs:
       - name: Generate synthetic Marsh insurance data & run Medallion pipeline
         run: python -m src.pipelines.medallion_core
 
-      - name: Execute all 12 Data Quality, Actuarial & API Test Cases
+      - name: Execute all 14 Data Quality, Actuarial, Postman & API Test Cases
         run: pytest -v
