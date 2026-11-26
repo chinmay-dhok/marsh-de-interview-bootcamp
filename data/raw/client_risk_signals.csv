@@ -1,0 +1,7 @@
+client_id,client_name,industry_sector,region,annual_revenue_gbp,flood_risk_index,fire_safety_score,cyber_hygiene_score,prior_3yr_claim_count,last_audit_date
+CLI-1001,Severn Logistics PLC,Transportation & Fleet,UK-Midlands,420000000,0.45,78,72,14,2026-06-15
+CLI-1002,Thames Precision Manufacturing,Industrial Manufacturing,UK-SouthEast,185000000,0.72,61,68,9,2026-04-10
+CLI-1003,Caledonia Cold Storage Ltd,Food & Cold Chain,UK-Scotland,95000000,0.3,84,75,4,2026-08-22
+CLI-1004,Apex FinTech Cloud Services,Technology & Cyber,UK-London,310000000,0.2,92,54,6,2026-09-01
+CLI-1005,Midland Retail Group,Commercial Property,UK-North,640000000,0.81,58,70,19,2026-03-18
+CLI-1006,Bristol Marine Cargo Co,Marine & Cargo,UK-SouthWest,150000000,0.88,74,65,11,2026-07-09

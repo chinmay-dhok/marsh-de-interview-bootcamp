@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marsh Data Engineering & Risk Consulting — Interactive Bootcamp Academy</title>
+  <meta name="description" content="Zero-jargon visual Data Engineering bootcamp for transitioning from Data Analytics to Data Engineering at Marsh Risk Consulting: APIs, PySpark, Medallion Architecture, SQL, GCP & Databricks." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- LEFT CURRICULUM SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-row">
+        <div class="logo-mark">DE</div>
+        <div class="logo-text">
+          <h1>Marsh DE Bootcamp</h1>
+          <span>Analyst → Engineer Visual Academy</span>
+        </div>
+      </div>
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>Your Study Progress</span>
+          <span id="overall-progress-txt" class="mono">0/9 Modules (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="overall-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav id="sidebar-nav" class="nav-list"></nav>
+
+    <div class="sidebar-footer">
+      <span>Target: Marsh Risk Consulting</span>
+      <span>Sat–Sun 1 PM</span>
+    </div>
+  </aside>
+
+  <!-- MAIN LEARNING CANVAS -->
+  <div class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">☰ Curriculum</button>
+      <div class="topbar-actions">
+        <button class="action-btn" onclick="openGlossary()">📖 Zero-Jargon Glossary (15 Terms)</button>
+        <button class="action-btn" onclick="toggleTheme()">☀ / ☾ Theme</button>
+      </div>
+    </header>
+
+    <main id="module-container" class="content-wrap"></main>
+  </div>
+</div>
+
+<!-- ZERO-JARGON GLOSSARY MODAL -->
+<div id="glossary-modal" class="modal-backdrop" onclick="if(event.target===this)closeGlossary()">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div>
+        <h3 style="font-size:17px;font-weight:800;">📖 Zero-Jargon Data Engineering Dictionary</h3>
+        <p style="font-size:12.5px;color:var(--muted);">Every scary buzzword translated into a 1-sentence everyday analogy</p>
+      </div>
+      <button class="action-btn" onclick="closeGlossary()">✕ Close</button>
+    </div>
+    <div style="padding:12px 20px;border-bottom:1px solid var(--border);background:var(--bg-elev);">
+      <input
+        type="text"
+        placeholder="Search any term (e.g., API, Parquet, Skew, SCD, Docker, Loss Ratio)..."
+        oninput="filterGlossary(this.value)"
+        style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13.5px;"
+      />
+    </div>
+    <div id="glossary-list" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="./curriculum-part1.js"></script>
+<script src="./curriculum-part2.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
