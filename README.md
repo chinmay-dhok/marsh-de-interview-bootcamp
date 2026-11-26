@@ -6,18 +6,19 @@ An end-to-end **Commercial Insurance Data Engineering, Actuarial Risk Modelling 
 
 ## 🌐 Live Visual Learning Academy (GitHub Pages Ready!)
 
-This repository ships with a full **9-Module Zero-Jargon Interactive Web Academy** inside [`docs/`](./docs/index.html) deployed automatically via [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml):
+This repository ships with a full **10-Module Zero-Jargon Interactive Web Academy** inside [`docs/`](./docs/index.html) deployed automatically via [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml):
 
 - **Module 00:** From Data Analyst (Excel / Power BI) → Marsh Data Engineer
 - **Module 01:** *"What is an API?"* — Restaurant Waiter Analogy + **Live In-Browser HTTP/JSON Request Simulator** + Annotated FastAPI Walkthrough
-- **Module 02:** Commercial Insurance & Risk Math — **Interactive Deductible, Limit, Loss Ratio & Bühlmann Credibility Slider Simulator**
-- **Module 03:** Medallion Architecture (Bronze → Silver → Gold) + **Interactive 4-Bug Before/After Record Inspector**
-- **Module 04:** PySpark From Scratch — Partitions, Lazy Evaluation, Broadcast Joins & Solving the *"199/200 Stuck Task"* Data Skew Question
-- **Module 05:** 6 Production SQL Queries (`QUALIFY`, SCD Type 2 `LEAD()`, Point-in-Time As-Of Join, Rolling 3-Yr Loss Ratio, Sector Z-Score, IBNR Cohort Triangle)
-- **Module 06:** Cloud Rosetta Stone (**GCP Hands-On ↔ Databricks Interview Equivalents**), Docker & CI/CD Demystified
-- **Module 07:** Copy-Paste Terminal Labs, **12 Automated `pytest` Cases**, & **5 Break-and-Fix Missions (with Hints & Solutions)**
-- **Module 08:** Saturday–Sunday 1:00 PM Interactive Checklist + **8 Junior-vs-Senior Marsh Interview Flashcards**
-- **Built-in Dictionary:** Searchable 15-term **Zero-Jargon Glossary** + Dark/Light theme toggle.
+- **Module 02:** **Postman Step-by-Step + Free Google & Public APIs Lab** — 1-click downloadable **13-Request Postman Collection**, zero-key live FX/Weather/Google Books/Google Discovery APIs, and running **BigQuery SQL over HTTP** directly from Postman!
+- **Module 03:** Commercial Insurance & Risk Math — **Interactive Deductible, Limit, Loss Ratio & Bühlmann Credibility Slider Simulator**
+- **Module 04:** Medallion Architecture (Bronze → Silver → Gold) + **Interactive 4-Bug Before/After Record Inspector**
+- **Module 05:** PySpark From Scratch — Partitions, Lazy Evaluation, Broadcast Joins & Solving the *"199/200 Stuck Task"* Data Skew Question
+- **Module 06:** 6 Production SQL Queries (`QUALIFY`, SCD Type 2 `LEAD()`, Point-in-Time As-Of Join, Rolling 3-Yr Loss Ratio, Sector Z-Score, IBNR Cohort Triangle)
+- **Module 07:** Cloud Rosetta Stone (**GCP Hands-On ↔ Databricks Interview Equivalents**), Docker & CI/CD Demystified
+- **Module 08:** Copy-Paste Terminal Labs, **GCP `Learning and Development` (`thermal-land-515913-t2`) Least-Privilege IAM Setup**, **14 Automated `pytest` Cases**, & **5 Break-and-Fix Missions**
+- **Module 09:** Saturday–Sunday 1:00 PM Interactive Checklist + **8 Junior-vs-Senior Marsh Interview Flashcards**
+- **Built-in Dictionary:** Searchable 15-term **Zero-Jargon Glossary** + Mobile-first Dark/Light theme toggle.
 
 ### How to Enable GitHub Pages (Takes 15 Seconds After Pushing)
 1. Go to your GitHub Repository → **Settings** → **Pages** (left sidebar).

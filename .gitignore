@@ -4,4 +4,5 @@ __pycache__/
 .pytest_cache/
 data/warehouse/*.duckdb
 data/warehouse/*.duckdb.wal
+data/raw/api_bronze/
 .DS_Store

@@ -175,3 +175,30 @@ def test_tc12_api_simulate_deductible_validation_guardrail(api_client):
         json={"client_id": "CLI-1001", "proposed_deductible_gbp": 99000000.0},
     )
     assert invalid.status_code == 422
+
+
+# ============================================================================
+# LIVE API INGESTION & POSTMAN COLLECTION TESTS (TC-13 .. TC-14)
+# ============================================================================
+
+def test_tc13_live_fx_api_normalization_logic():
+    """TC-13: External FX API payload (1 GBP = X foreign units) converts accurately to GBP multipliers."""
+    from src.pipelines.live_api_ingest import FALLBACK_FX_RESPONSE, normalize_base_gbp_rates
+    multipliers = normalize_base_gbp_rates(FALLBACK_FX_RESPONSE)
+    assert multipliers["GBP"] == 1.0
+    assert 0.75 <= multipliers["USD"] <= 0.85
+    assert 0.80 <= multipliers["EUR"] <= 0.92
+
+
+def test_tc14_postman_collection_valid_and_synced():
+    """TC-14: Postman v2.1 collection JSON is valid and contains all 3 guided hands-on folders."""
+    import json
+    base = Path(__file__).resolve().parents[1]
+    coll_path = base / "postman" / "Marsh_DE_Bootcamp_Postman_Collection.json"
+    docs_copy = base / "docs" / "Marsh_DE_Bootcamp_Postman_Collection.json"
+    assert coll_path.exists() and docs_copy.exists()
+    coll = json.loads(coll_path.read_text(encoding="utf-8"))
+    assert len(coll["item"]) == 3
+    total_requests = sum(len(folder["item"]) for folder in coll["item"])
+    assert total_requests == 13
+

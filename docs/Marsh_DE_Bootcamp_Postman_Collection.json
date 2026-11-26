@@ -1,0 +1,275 @@
+{
+  "info": {
+    "name": "Marsh DE Bootcamp — Public, Google & Risk Consulting APIs",
+    "_postman_id": "9f82c1d0-4b2a-4f19-9a11-marshde2026",
+    "description": "Step-by-step hands-on API collection for transitioning from Data Analytics to Data Engineering at Marsh Risk Consulting. Includes: (1) Zero-auth free live APIs & Google public APIs, (2) Authenticated Google Cloud Storage & BigQuery REST APIs, and (3) Your own FastAPI Commercial Risk & Deductible Simulation service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "gcp_project_id",
+      "value": "thermal-land-515913-t2",
+      "type": "string"
+    },
+    {
+      "key": "gcp_token",
+      "value": "PASTE_OUTPUT_OF_gcloud_auth_print-access-token",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Warm-Up — Free Public & Google APIs (No Key Needed!)",
+      "item": [
+        {
+          "name": "1.1 Postman Echo — Understand Query Parameters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://postman-echo.com/get?role=Data_Engineer&company=Marsh&region=Pune",
+              "protocol": "https",
+              "host": ["postman-echo", "com"],
+              "path": ["get"],
+              "query": [
+                { "key": "role", "value": "Data_Engineer" },
+                { "key": "company", "value": "Marsh" },
+                { "key": "region", "value": "Pune" }
+              ]
+            },
+            "description": "Click Send! Postman Echo sends back the exact URL query parameters and headers your browser/client sent—the easiest way to see what an HTTP GET request looks like inside."
+          }
+        },
+        {
+          "name": "1.2 Live FX Exchange Rates API (GBP to USD, EUR, CAD, INR)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.frankfurter.dev/v1/latest?base=GBP&symbols=USD,EUR,CAD,INR",
+              "protocol": "https",
+              "host": ["api", "frankfurter", "dev"],
+              "path": ["v1", "latest"],
+              "query": [
+                { "key": "base", "value": "GBP" },
+                { "key": "symbols", "value": "USD,EUR,CAD,INR" }
+              ]
+            },
+            "description": "Fetches real-time European Central Bank currency exchange rates with zero API key. In Data Engineering, our Silver pipeline calls an API like this daily to convert USD/EUR policies into GBP!"
+          }
+        },
+        {
+          "name": "1.3 Live UK Flood & Storm Telemetry API (Open-Meteo)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude=53.4808&longitude=-2.2426&daily=precipitation_sum,wind_gusts_10m_max&timezone=Europe/London",
+              "protocol": "https",
+              "host": ["api", "open-meteo", "com"],
+              "path": ["v1", "forecast"],
+              "query": [
+                { "key": "latitude", "value": "53.4808", "description": "Manchester warehouse latitude" },
+                { "key": "longitude", "value": "-2.2426", "description": "Manchester warehouse longitude" },
+                { "key": "daily", "value": "precipitation_sum,wind_gusts_10m_max" },
+                { "key": "timezone", "value": "Europe/London" }
+              ]
+            },
+            "description": "Real-time weather & flood hazard forecast for commercial property underwriting in Manchester, UK—zero signup or API key needed."
+          }
+        },
+        {
+          "name": "1.4 Free Google API #1 — Google Books Search (Actuarial Risk)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://www.googleapis.com/books/v1/volumes?q=actuarial+risk+insurance&maxResults=3",
+              "protocol": "https",
+              "host": ["www", "googleapis", "com"],
+              "path": ["books", "v1", "volumes"],
+              "query": [
+                { "key": "q", "value": "actuarial+risk+insurance" },
+                { "key": "maxResults", "value": "3" }
+              ]
+            },
+            "description": "Official Google REST API (googleapis.com) returning nested JSON arrays (`items[].volumeInfo.title`) with zero authentication! Great practice for reading nested JSON."
+          }
+        },
+        {
+          "name": "1.5 Free Google API #2 — Google API Discovery (BigQuery REST Spec)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://discovery.googleapis.com/discovery/v1/apis?name=bigquery&preferred=true",
+              "protocol": "https",
+              "host": ["discovery", "googleapis", "com"],
+              "path": ["discovery", "v1", "apis"],
+              "query": [
+                { "key": "name", "value": "bigquery" },
+                { "key": "preferred", "value": "true" }
+              ]
+            },
+            "description": "Official public Google Cloud API Discovery endpoint showing metadata and documentation links for Google BigQuery's REST v2 API."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Google Cloud Platform REST APIs (Project: thermal-land-515913-t2)",
+      "item": [
+        {
+          "name": "2.1 Google Cloud Storage JSON API — List Project Buckets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gcp_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://storage.googleapis.com/storage/v1/b?project={{gcp_project_id}}",
+              "protocol": "https",
+              "host": ["storage", "googleapis", "com"],
+              "path": ["storage", "v1", "b"],
+              "query": [
+                { "key": "project", "value": "{{gcp_project_id}}" }
+              ]
+            },
+            "description": "Run `gcloud auth print-access-token` in your terminal, paste the token into Collection Variable `gcp_token`, and click Send to list every GCS bucket in your GCP project via raw REST API!"
+          }
+        },
+        {
+          "name": "2.2 Google BigQuery REST API — Execute Live SQL Over HTTP!",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gcp_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"SELECT 'Marsh DE Bootcamp' AS platform, CURRENT_TIMESTAMP() AS executed_at, 65.0 AS target_loss_ratio_pct\",\n  \"useLegacySql\": false\n}"
+            },
+            "url": {
+              "raw": "https://bigquery.googleapis.com/bigquery/v2/projects/{{gcp_project_id}}/queries",
+              "protocol": "https",
+              "host": ["bigquery", "googleapis", "com"],
+              "path": ["bigquery", "v2", "projects", "{{gcp_project_id}}", "queries"]
+            },
+            "description": "Proves that Google BigQuery itself is powered by REST APIs! Sends a SQL query inside a POST JSON body and receives rows back as JSON."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Marsh Commercial Risk FastAPI (Local & Cloud Run)",
+      "item": [
+        {
+          "name": "3.1 Health & Quarantine Observability Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Checks that your FastAPI service is live and reports how many Gold clients loaded vs. corrupt claims quarantined."
+          }
+        },
+        {
+          "name": "3.2 Top Portfolio Risks (Query Parameter ?limit=5)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/portfolio/top-risks?limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "portfolio", "top-risks"],
+              "query": [
+                { "key": "limit", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.3 Client Risk Profile — Midland Retail (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/clients/CLI-1005/risk-profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "clients", "CLI-1005", "risk-profile"]
+            }
+          }
+        },
+        {
+          "name": "3.4 Unknown Client Test (404 Not Found Error Handling)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/clients/CLI-9999/risk-profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "clients", "CLI-9999", "risk-profile"]
+            }
+          }
+        },
+        {
+          "name": "3.5 Simulate Deductible Increase (£25k -> £50k, 200 OK)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": \"CLI-1001\",\n  \"proposed_deductible_gbp\": 50000.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/simulate-deductible",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "simulate-deductible"]
+            }
+          }
+        },
+        {
+          "name": "3.6 Guardrail Test — Deductible Above Policy Limit (422 Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": \"CLI-1001\",\n  \"proposed_deductible_gbp\": 99000000.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/simulate-deductible",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "simulate-deductible"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

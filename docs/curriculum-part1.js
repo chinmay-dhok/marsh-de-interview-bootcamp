@@ -212,8 +212,131 @@ def get_client_risk_profile(client_id: str):
     `
   },
   {
-    id: "m2-marsh-insurance-domain",
+    id: "m1b-postman-google-apis",
     num: "02",
+    group: "Start Here (Zero Jargon)",
+    title: "Postman Step-by-Step + Free Google & Public APIs",
+    duration: "35 min Hands-On",
+    summary: "Learn Postman from zero! Import our ready-made 13-request collection, call live FX, UK Weather, and Free Google REST APIs, and even run BigQuery SQL straight from Postman!",
+    html: `
+      <div class="analogy-box">
+        <div class="analogy-title">🚀 What is Postman, and Why Does Every Engineer Use It?</div>
+        <p>Chrome's address bar can only send simple <strong>GET</strong> requests—it can't easily attach <strong>JSON bodies (POST)</strong> or secret <strong>Authorization tokens</strong>. <strong>Postman</strong> is simply a cockpit for testing any API before writing Python code!<br/><br/>
+        Even better: Data Engineers use APIs in <strong>TWO directions</strong>:<br/>
+        1. <strong>Inbound (Ingestion):</strong> Calling external APIs (Live FX rates, Weather hazard feeds, Google APIs) to pull JSON into our <strong>Bronze Layer</strong> (<code>src/pipelines/live_api_ingest.py</code>).<br/>
+        2. <strong>Outbound (Serving):</strong> Testing our own <strong>FastAPI</strong> Risk server locally and on Cloud Run.</p>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">📥 Step 1: Import All 13 Ready-Made Requests Into Postman (10 Seconds!)</div>
+        <div class="card">
+          <p style="margin-bottom:14px;">We built a complete Postman Collection for you with <strong>3 guided folders</strong>. Download the file below and drag-and-drop it straight into Postman's <strong>Import</strong> box:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <a class="action-btn primary" href="./Marsh_DE_Bootcamp_Postman_Collection.json" download="Marsh_DE_Bootcamp_Postman_Collection.json">⬇ Download Postman Collection (.json)</a>
+          </div>
+          <ol>
+            <li>Open <strong>Postman</strong> → click <strong>Import</strong> (top-left next to "My Workspace").</li>
+            <li>Drag and drop <code>Marsh_DE_Bootcamp_Postman_Collection.json</code> into the <em>"Drop anywhere to import"</em> window.</li>
+            <li>You will immediately see <strong>Marsh DE Bootcamp — Public, Google &amp; Risk Consulting APIs</strong> in your left Collections sidebar!</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">🌍 Step 2: Folder 1 — Call 5 Free Live &amp; Google Public APIs (Zero Key Needed!)</div>
+        <p style="color:var(--text-secondary);margin-bottom:12px;">Click any of these in Postman (or paste the <code>curl</code> command directly into Postman's Import box!) and hit the blue <strong>Send</strong> button:</p>
+
+        <div class="accordion open">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>1. Live Currency Exchange API (GBP → USD, EUR, CAD, INR)</span>
+            <span class="badge badge-get">Zero Auth • Real ECB Data</span>
+          </button>
+          <div class="accordion-body">
+            <p style="margin-bottom:8px;"><strong>Why it connects to Marsh:</strong> Remember how our policies arrive in USD and EUR? In production, <code>src/pipelines/live_api_ingest.py</code> calls this exact endpoint daily to fetch live FX rates into Bronze!</p>
+            <div class="code-wrap">
+              <div class="code-header"><span>Paste into Postman Import or Terminal</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre class="code-body">curl -X GET "https://api.frankfurter.dev/v1/latest?base=GBP&symbols=USD,EUR,CAD,INR"</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>2. Free Google API #1 — Google Books REST API (Nested JSON Practice)</span>
+            <span class="badge badge-get">googleapis.com • No Key</span>
+          </button>
+          <div class="accordion-body">
+            <p style="margin-bottom:8px;"><strong>What to inspect in Postman's Response pane:</strong> Notice how Google returns a nested JSON array: <code>items[0].volumeInfo.title</code>. Flattening nested structures like <code>items[].volumeInfo</code> is exactly what we do in PySpark Silver!</p>
+            <div class="code-wrap">
+              <div class="code-header"><span>Google Books Public API cURL</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre class="code-body">curl -X GET "https://www.googleapis.com/books/v1/volumes?q=actuarial+risk+insurance&maxResults=3"</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>3. Free Google API #2 — Google Cloud API Discovery Service (BigQuery Spec)</span>
+            <span class="badge badge-get">discovery.googleapis.com</span>
+          </button>
+          <div class="accordion-body">
+            <p style="margin-bottom:8px;"><strong>Cool Engineering Secret:</strong> How do Python libraries like <code>google-cloud-bigquery</code> know what URLs Google Cloud uses? They ask Google's free public Discovery API!</p>
+            <div class="code-wrap">
+              <div class="code-header"><span>Google Discovery API cURL</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre class="code-body">curl -X GET "https://discovery.googleapis.com/discovery/v1/apis?name=bigquery&preferred=true"</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>4. Live UK Flood &amp; Wind-Gust Hazard API (Open-Meteo Manchester)</span>
+            <span class="badge badge-get">Property Risk Telemetry</span>
+          </button>
+          <div class="accordion-body">
+            <p style="margin-bottom:8px;">Returns 7-day daily rainfall (<code>precipitation_sum</code>) and storm gusts for Midland Retail Group's Manchester warehouse coordinates—zero API key required.</p>
+            <div class="code-wrap">
+              <div class="code-header"><span>Open-Meteo Hazard API cURL</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre class="code-body">curl -X GET "https://api.open-meteo.com/v1/forecast?latitude=53.4808&longitude=-2.2426&daily=precipitation_sum,wind_gusts_10m_max&timezone=Europe/London"</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">☁️ Step 3: Folder 2 — Query Google BigQuery &amp; Cloud Storage Straight From Postman!</div>
+        <div class="card">
+          <p style="margin-bottom:10px;">Want an unforgettable "Aha!" moment? Even Google Cloud Console is just a pretty website calling Google REST APIs! Here is how you call <strong>Google BigQuery's REST API</strong> directly from Postman on project <code>thermal-land-515913-t2</code>:</p>
+          <ol>
+            <li>In your laptop terminal (after <code>gcloud auth login</code>), run:<br/><code>gcloud auth print-access-token</code></li>
+            <li>Copy the temporary 60-minute token printed in terminal.</li>
+            <li>In Postman, click our Collection name → click the <strong>Variables</strong> tab → paste your token into <code>gcp_token</code> (notice <code>gcp_project_id</code> is already pre-set to <code>thermal-land-515913-t2</code>!) and press <strong>Save</strong>.</li>
+            <li>Open request <strong>2.2 Google BigQuery REST API — Execute Live SQL Over HTTP!</strong> and click <strong>Send</strong>!</li>
+          </ol>
+          <div class="code-wrap">
+            <div class="code-header"><span>POST https://bigquery.googleapis.com/bigquery/v2/projects/thermal-land-515913-t2/queries</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre class="code-body">{
+  "query": "SELECT 'Marsh DE Bootcamp' AS platform, CURRENT_TIMESTAMP() AS executed_at, 65.0 AS target_loss_ratio_pct",
+  "useLegacySql": false
+}</pre>
+          </div>
+          <p style="margin-top:8px;">🎯 <strong>What you just learned:</strong> Authentication (<code>Bearer Token</code> in HTTP Header) + sending a SQL query inside a <code>POST</code> JSON body + receiving rows back as JSON!</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">🔄 Step 4: Folder 3 — Switch 1 Variable (<code>{{base_url}}</code>) Between Laptop &amp; Cloud Run!</div>
+        <div class="tip-box">
+          Notice in Postman's right-hand onboarding guide: <em>"Instead of hardcoding a URL in every request, store it as <code>{{base_url}}</code>!"</em><br/>
+          • While testing on your laptop, keep <code>base_url = http://127.0.0.1:8000</code> and run all 6 requests in <strong>Folder 3</strong>.<br/>
+          • Once you deploy to Google Cloud Run on Sunday morning, simply change <code>base_url</code> to your public <code>https://marsh-risk-api-...run.app</code> link—and all 6 Postman requests instantly test your live cloud production server!
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "m2-marsh-insurance-domain",
+    num: "03",
     group: "Domain & Architecture",
     title: "Commercial Insurance & Risk Math (Visual Simulator)",
     duration: "25 min + Calculator",
@@ -301,7 +424,7 @@ def get_client_risk_profile(client_id: str):
   },
   {
     id: "m3-medallion-architecture",
-    num: "03",
+    num: "04",
     group: "Domain & Architecture",
     title: "Medallion Architecture (Bronze → Silver → Gold)",
     duration: "30 min + Bug Inspector",
@@ -368,7 +491,7 @@ def get_client_risk_profile(client_id: str):
   },
   {
     id: "m4-pyspark-mastery",
-    num: "04",
+    num: "05",
     group: "Engineering Core (PySpark & SQL)",
     title: "PySpark From Scratch (Partitions, Skew & Joins)",
     duration: "40 min",

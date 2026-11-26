@@ -1,7 +1,7 @@
 window.MODULES_PART_2 = [
   {
     id: "m5-complex-sql",
-    num: "05",
+    num: "06",
     group: "Engineering Core (PySpark & SQL)",
     title: "Complex SQL Mastery (6 Marsh Interview Queries)",
     duration: "35 min",
@@ -172,7 +172,7 @@ ORDER BY accident_quarter;</pre>
   },
   {
     id: "m6-cloud-databricks-devops",
-    num: "06",
+    num: "07",
     group: "Cloud, Databricks & DevOps",
     title: "GCP Hands-On ↔ Databricks & Docker Demystified",
     duration: "25 min",
@@ -247,34 +247,70 @@ ORDER BY accident_quarter;</pre>
   },
   {
     id: "m7-hands-on-labs",
-    num: "07",
+    num: "08",
     group: "Hands-On Practical Build",
-    title: "Step-by-Step Terminal Labs, 12 Tests & Solutions",
+    title: "Step-by-Step Terminal Labs, GCP IAM, 14 Tests & Solutions",
     duration: "3–4 hrs Hands-On",
-    summary: "Copy-paste terminal commands explained line-by-line, all 12 automated Test Cases, and 5 Break-and-Fix Missions with expandable Hints & Reference Solutions.",
+    summary: "Copy-paste terminal commands, live API ingestion, GCP project (thermal-land-515913-t2) IAM setup, all 14 automated Test Cases, and 5 Break-and-Fix Missions.",
     html: `
       <div class="tip-box">
-        <strong>🛠️ Golden Rule of This Weekend:</strong> Don't just read! Open VS Code / Terminal, run the 4 commands below, watch the 12 green checkmarks appear, and then complete the <strong>5 Hands-On Missions</strong> underneath.
+        <strong>🛠️ Golden Rule of This Weekend:</strong> Don't just read! Open VS Code / Terminal, run the commands below, test in Postman, watch the 14 green checkmarks appear, and complete the <strong>5 Hands-On Missions</strong>.
       </div>
 
       <div class="section-block">
-        <div class="section-title">⌨️ Step 1: Run the Whole Platform on Your Laptop in 60 Seconds</div>
+        <div class="section-title">⌨️ Step 1: Run Everything Locally + Pull Live APIs in 60 Seconds</div>
         <div class="code-wrap">
           <div class="code-header"><span>Terminal Commands (Mac / Linux / Windows Git Bash)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
           <pre class="code-body"># 1. Create an isolated Python folder (.venv) so we don't mess up system Python
 python3 -m venv .venv
 
-# 2. Install FastAPI, DuckDB, Pytest & Google Cloud libraries inside .venv
+# 2. Install FastAPI, DuckDB, HTTPX, Pytest & Google Cloud libraries inside .venv
 .venv/bin/pip install -r requirements.txt
 
-# 3. Generate messy insurance files & run Bronze -> Silver -> Gold pipeline
+# 3. Call 3 real free live APIs (Frankfurter FX, Open-Meteo Weather, Google Discovery API)!
+.venv/bin/python -m src.pipelines.live_api_ingest
+
+# 4. Generate messy insurance files & run Bronze -> Silver -> Gold pipeline
 .venv/bin/python -m src.pipelines.medallion_core
 
-# 4. Run all 12 automated Data Quality, Insurance Math & API tests!
+# 5. Run all 14 automated Data Quality, Insurance Math, Postman & API tests!
 .venv/bin/pytest -v
 
-# 5. Start your live API server locally, then open http://127.0.0.1:8000/docs in Chrome!
+# 6. Start your live API server locally, then test via Postman or http://127.0.0.1:8000/docs!
 .venv/bin/uvicorn src.api.main:app --reload</pre>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">🔐 Step 2: Your GCP Sandbox Project (<code>Learning and Development</code>) &amp; IAM Setup</div>
+        <div class="card">
+          <p style="margin-bottom:10px;">Your dedicated Google Cloud project is <strong>Learning and Development</strong> (Project ID: <code>thermal-land-515913-t2</code>), and you have been granted <strong>Project IAM Admin</strong>!</p>
+          <p style="margin-bottom:10px;"><strong>🎓 Real Cloud Security Lesson (Great Interview Talking Point!):</strong> In enterprise GCP, <code>Project IAM Admin</code> lets you manage permissions, but doesn't automatically grant data/compute permissions until you bind <strong>Least-Privilege Roles</strong> (instead of risky blanket <code>Owner</code>). Run this once after installing Google Cloud SDK:</p>
+          <div class="code-wrap">
+            <div class="code-header"><span>One-Time GCP Login &amp; Least-Privilege IAM Role Binding</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre class="code-body"># 1. Sign in to Google Cloud with your Google account
+gcloud auth login
+gcloud config set project thermal-land-515913-t2
+
+# 2. Use your Project IAM Admin permission to grant yourself Least-Privilege DE roles
+MY_EMAIL="$(gcloud config get-value account)"
+for ROLE in \
+  roles/serviceusage.serviceUsageAdmin \
+  roles/storage.admin \
+  roles/bigquery.admin \
+  roles/dataproc.editor \
+  roles/run.admin \
+  roles/cloudbuild.builds.editor \
+  roles/artifactregistry.admin \
+  roles/iam.serviceAccountUser; do
+  gcloud projects add-iam-policy-binding thermal-land-515913-t2 \
+    --member="user:${MY_EMAIL}" \
+    --role="${ROLE}"
+done
+
+# 3. Deploy GCS Lakehouse + Dataproc Serverless PySpark + BigQuery + Cloud Run API!
+./scripts/gcp_setup.sh thermal-land-515913-t2</pre>
+          </div>
         </div>
       </div>
 
@@ -367,7 +403,7 @@ def list_quarantined_claims():
             <span class="badge badge-post">60 mins</span>
           </button>
           <div class="accordion-body">
-            <p style="margin-bottom:8px;">Once logged into GCP (<code>gcloud auth login</code>), run <code>./scripts/gcp_setup.sh YOUR_PROJECT_ID</code>. It uploads raw CSV/JSONL to GCS, runs <code>pyspark_medallion_job.py</code> on <strong>Dataproc Serverless</strong> (Mumbai <code>asia-south1</code>), loads <strong>BigQuery Gold</strong>, and deploys your live <strong>Cloud Run API URL</strong>! After your interview, run <code>./scripts/gcp_cleanup.sh YOUR_PROJECT_ID</code> to delete everything cleanly.</p>
+            <p style="margin-bottom:8px;">Once logged into GCP (<code>gcloud auth login</code>), run <code>./scripts/gcp_setup.sh thermal-land-515913-t2</code>. It uploads raw CSV/JSONL + live API snapshots to GCS, runs <code>pyspark_medallion_job.py</code> on <strong>Dataproc Serverless</strong> (Mumbai <code>asia-south1</code>), loads <strong>BigQuery Gold</strong>, and deploys your live <strong>Cloud Run API URL</strong>! Copy that Cloud Run URL into Postman's <code>{{base_url}}</code> variable to test live. After your interview, run <code>./scripts/gcp_cleanup.sh thermal-land-515913-t2</code> to delete everything cleanly.</p>
           </div>
         </div>
       </div>
@@ -375,9 +411,9 @@ def list_quarantined_claims():
   },
   {
     id: "m8-weekend-plan-and-qa",
-    num: "08",
+    num: "09",
     group: "Hands-On Practical Build",
-    title: "Weekend Schedule & 12 Marsh Interview Flashcards",
+    title: "Weekend Schedule & Marsh Interview Flashcards",
     duration: "Finish Sun 1:00 PM",
     summary: "Interactive Saturday + Sunday Morning checklist (saved in browser) and 12 real interview questions comparing Junior vs. Senior Marsh answers.",
     html: `
