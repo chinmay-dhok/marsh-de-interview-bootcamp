@@ -153,7 +153,7 @@ function goModule(idx) {
   currentIdx = idx;
   renderSidebar();
   renderModule(idx, true);
-  document.getElementById("sidebar").classList.remove("mobile-open");
+  closeMobileSidebar();
 }
 
 function renderModule(idx, scrollTop = true) {
@@ -379,7 +379,17 @@ function toggleTheme() {
 }
 
 function toggleMobileSidebar() {
-  document.getElementById("sidebar").classList.toggle("mobile-open");
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sidebar-backdrop");
+  const isOpen = sb.classList.toggle("mobile-open");
+  if (bd) bd.classList.toggle("open", isOpen);
+}
+
+function closeMobileSidebar() {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sidebar-backdrop");
+  if (sb) sb.classList.remove("mobile-open");
+  if (bd) bd.classList.remove("open");
 }
 
 document.addEventListener("DOMContentLoaded", () => {

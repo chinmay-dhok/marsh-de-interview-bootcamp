@@ -29,7 +29,7 @@ This repository ships with a full **9-Module Zero-Jargon Interactive Web Academy
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
   subgraph Sources["1. Messy Insurance Feeds"]
     P["policies_raw.csv<br/>(Duplicates, FX, Endorsements)"]
     C["claims_events_raw.jsonl<br/>(Nested JSON, Late Updates, Corrupt Rows)"]
@@ -37,15 +37,15 @@ flowchart LR
   end
 
   subgraph Medallion["2. Medallion Lakehouse (GCS + PySpark / DuckDB)"]
-    B["🥉 BRONZE<br/>Immutable Raw + SHA256 Audit"]
-    SV["🥈 SILVER<br/>Window Dedup, SCD2, FX→GBP,<br/>Deductible & Limit Math"]
-    Q["🚨 QUARANTINE<br/>Dead-Letter Table<br/>(Negative & Orphan Claims)"]
-    G["🥇 GOLD<br/>Earned Premium, Loss Ratio,<br/>Bühlmann Credibility Risk Tier"]
+    B["🥉 BRONZE: Immutable Raw + SHA256 Audit"]
+    SV["🥈 SILVER: Window Dedup, SCD2, FX→GBP, Cap Math"]
+    Q["🚨 QUARANTINE: Dead-Letter Table (Bad Claims)"]
+    G["🥇 GOLD: Earned Premium, Loss Ratio & Credibility Z"]
   end
 
   subgraph Serving["3. Analytics & Platform API"]
-    BQ["BigQuery SQL Mart<br/>(Rolling 3yr LR, As-Of Joins)"]
-    API["FastAPI on Cloud Run<br/>(/risk-profile & /simulate-deductible)"]
+    BQ["BigQuery SQL Mart (Rolling LR, As-Of Joins)"]
+    API["FastAPI on Cloud Run (/risk-profile & /simulate)"]
   end
 
   P & C & S --> B
