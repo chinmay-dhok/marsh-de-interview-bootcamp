@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Cost-Safe GCP Hands-On Deployment Script (Mumbai asia-south1)
-# Pre-configured for GCP Project: Learning and Development (thermal-land-515913-t2)
+# Pre-configured for GCP Project: Learning and Development (YOUR_GCP_PROJECT_ID)
 # Estimated Total Weekend Spend: < ₹30 ($0.35) — mostly covered by GCP Free Tier!
 # ==============================================================================
 set -euo pipefail
 
-PROJECT_ID="${1:-thermal-land-515913-t2}"
+PROJECT_ID="${1:-YOUR_GCP_PROJECT_ID}"
 REGION="asia-south1"
 BUCKET_NAME="${PROJECT_ID}-marsh-risk-medallion"
 BQ_DATASET="marsh_risk_gold"
