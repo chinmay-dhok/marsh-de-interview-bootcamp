@@ -310,7 +310,7 @@ def get_client_risk_profile(client_id: str):
           <ol>
             <li>In your laptop terminal (after <code>gcloud auth login</code>), run:<br/><code>gcloud auth print-access-token</code></li>
             <li>Copy the temporary 60-minute token printed in terminal.</li>
-            <li>In Postman, click our Collection name → click the <strong>Variables</strong> tab → paste your token into <code>gcp_token</code> (notice <code>gcp_project_id</code> is already pre-set to <code>YOUR_GCP_PROJECT_ID</code>!) and press <strong>Save</strong>.</li>
+            <li>In Postman, click our Collection name → click the <strong>Variables</strong> tab → paste your token into <code>gcp_token</code> and replace <code>YOUR_GCP_PROJECT_ID</code> in <code>gcp_project_id</code> with your own GCP Project ID, then press <strong>Save</strong>.</li>
             <li>Open request <strong>2.2 Google BigQuery REST API — Execute Live SQL Over HTTP!</strong> and click <strong>Send</strong>!</li>
           </ol>
           <div class="code-wrap">

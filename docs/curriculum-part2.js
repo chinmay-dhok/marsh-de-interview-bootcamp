@@ -284,13 +284,16 @@ python3 -m venv .venv
       <div class="section-block">
         <div class="section-title">🔐 Step 2: Your GCP Sandbox Project (<code>Learning and Development</code>) &amp; IAM Setup</div>
         <div class="card">
-          <p style="margin-bottom:10px;">Your dedicated Google Cloud project is <strong>Learning and Development</strong> (Project ID: <code>YOUR_GCP_PROJECT_ID</code>), and you have been granted <strong>Project IAM Admin</strong>!</p>
+          <p style="margin-bottom:10px;">Use your dedicated Google Cloud sandbox project (replace <code>YOUR_GCP_PROJECT_ID</code> below with your real Project ID) where you have <strong>Project IAM Admin</strong>:</p>
           <p style="margin-bottom:10px;"><strong>🎓 Real Cloud Security Lesson (Great Interview Talking Point!):</strong> In enterprise GCP, <code>Project IAM Admin</code> lets you manage permissions, but doesn't automatically grant data/compute permissions until you bind <strong>Least-Privilege Roles</strong> (instead of risky blanket <code>Owner</code>). Run this once after installing Google Cloud SDK:</p>
           <div class="code-wrap">
             <div class="code-header"><span>One-Time GCP Login &amp; Least-Privilege IAM Role Binding</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <pre class="code-body"># 1. Sign in to Google Cloud with your Google account
+            <pre class="code-body"># 0. Set your GCP project ID before running the commands below
+export PROJECT_ID="YOUR_GCP_PROJECT_ID"  # replace with your real project ID
+
+# 1. Sign in to Google Cloud with your Google account
 gcloud auth login
-gcloud config set project YOUR_GCP_PROJECT_ID
+gcloud config set project "${PROJECT_ID}"
 
 # 2. Use your Project IAM Admin permission to grant yourself Least-Privilege DE roles
 MY_EMAIL="$(gcloud config get-value account)"
@@ -303,13 +306,13 @@ for ROLE in \
   roles/cloudbuild.builds.editor \
   roles/artifactregistry.admin \
   roles/iam.serviceAccountUser; do
-  gcloud projects add-iam-policy-binding YOUR_GCP_PROJECT_ID \
+  gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
     --member="user:${MY_EMAIL}" \
     --role="${ROLE}"
 done
 
 # 3. Deploy GCS Lakehouse + Dataproc Serverless PySpark + BigQuery + Cloud Run API!
-./scripts/gcp_setup.sh YOUR_GCP_PROJECT_ID</pre>
+./scripts/gcp_setup.sh "${PROJECT_ID}"</pre>
           </div>
         </div>
       </div>
