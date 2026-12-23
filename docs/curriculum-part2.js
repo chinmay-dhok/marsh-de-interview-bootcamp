@@ -251,7 +251,7 @@ ORDER BY accident_quarter;</pre>
     group: "Hands-On Practical Build",
     title: "Step-by-Step Terminal Labs, GCP IAM, 14 Tests & Solutions",
     duration: "3–4 hrs Hands-On",
-    summary: "Copy-paste terminal commands, live API ingestion, GCP project (thermal-land-515913-t2) IAM setup, all 14 automated Test Cases, and 5 Break-and-Fix Missions.",
+    summary: "Copy-paste terminal commands, live API ingestion, GCP project (YOUR_GCP_PROJECT_ID) IAM setup, all 14 automated Test Cases, and 5 Break-and-Fix Missions.",
     html: `
       <div class="tip-box">
         <strong>🛠️ Golden Rule of This Weekend:</strong> Don't just read! Open VS Code / Terminal, run the commands below, test in Postman, watch the 14 green checkmarks appear, and complete the <strong>5 Hands-On Missions</strong>.
@@ -284,13 +284,16 @@ python3 -m venv .venv
       <div class="section-block">
         <div class="section-title">🔐 Step 2: Your GCP Sandbox Project (<code>Learning and Development</code>) &amp; IAM Setup</div>
         <div class="card">
-          <p style="margin-bottom:10px;">Your dedicated Google Cloud project is <strong>Learning and Development</strong> (Project ID: <code>thermal-land-515913-t2</code>), and you have been granted <strong>Project IAM Admin</strong>!</p>
+          <p style="margin-bottom:10px;">Use your dedicated Google Cloud sandbox project (replace <code>YOUR_GCP_PROJECT_ID</code> below with your real Project ID) where you have <strong>Project IAM Admin</strong>:</p>
           <p style="margin-bottom:10px;"><strong>🎓 Real Cloud Security Lesson (Great Interview Talking Point!):</strong> In enterprise GCP, <code>Project IAM Admin</code> lets you manage permissions, but doesn't automatically grant data/compute permissions until you bind <strong>Least-Privilege Roles</strong> (instead of risky blanket <code>Owner</code>). Run this once after installing Google Cloud SDK:</p>
           <div class="code-wrap">
             <div class="code-header"><span>One-Time GCP Login &amp; Least-Privilege IAM Role Binding</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <pre class="code-body"># 1. Sign in to Google Cloud with your Google account
+            <pre class="code-body"># 0. Set your GCP project ID before running the commands below
+export PROJECT_ID="YOUR_GCP_PROJECT_ID"  # replace with your real project ID
+
+# 1. Sign in to Google Cloud with your Google account
 gcloud auth login
-gcloud config set project thermal-land-515913-t2
+gcloud config set project "${PROJECT_ID}"
 
 # 2. Use your Project IAM Admin permission to grant yourself Least-Privilege DE roles
 MY_EMAIL="$(gcloud config get-value account)"
@@ -303,13 +306,13 @@ for ROLE in \
   roles/cloudbuild.builds.editor \
   roles/artifactregistry.admin \
   roles/iam.serviceAccountUser; do
-  gcloud projects add-iam-policy-binding thermal-land-515913-t2 \
+  gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
     --member="user:${MY_EMAIL}" \
     --role="${ROLE}"
 done
 
 # 3. Deploy GCS Lakehouse + Dataproc Serverless PySpark + BigQuery + Cloud Run API!
-./scripts/gcp_setup.sh thermal-land-515913-t2</pre>
+./scripts/gcp_setup.sh "${PROJECT_ID}"</pre>
           </div>
         </div>
       </div>
@@ -403,7 +406,7 @@ def list_quarantined_claims():
             <span class="badge badge-post">60 mins</span>
           </button>
           <div class="accordion-body">
-            <p style="margin-bottom:8px;">Once logged into GCP (<code>gcloud auth login</code>), run <code>./scripts/gcp_setup.sh thermal-land-515913-t2</code>. It uploads raw CSV/JSONL + live API snapshots to GCS, runs <code>pyspark_medallion_job.py</code> on <strong>Dataproc Serverless</strong> (Mumbai <code>asia-south1</code>), loads <strong>BigQuery Gold</strong>, and deploys your live <strong>Cloud Run API URL</strong>! Copy that Cloud Run URL into Postman's <code>{{base_url}}</code> variable to test live. After your interview, run <code>./scripts/gcp_cleanup.sh thermal-land-515913-t2</code> to delete everything cleanly.</p>
+            <p style="margin-bottom:8px;">Once logged into GCP (<code>gcloud auth login</code>), run <code>./scripts/gcp_setup.sh YOUR_GCP_PROJECT_ID</code>. It uploads raw CSV/JSONL + live API snapshots to GCS, runs <code>pyspark_medallion_job.py</code> on <strong>Dataproc Serverless</strong> (Mumbai <code>asia-south1</code>), loads <strong>BigQuery Gold</strong>, and deploys your live <strong>Cloud Run API URL</strong>! Copy that Cloud Run URL into Postman's <code>{{base_url}}</code> variable to test live. After your interview, run <code>./scripts/gcp_cleanup.sh YOUR_GCP_PROJECT_ID</code> to delete everything cleanly.</p>
           </div>
         </div>
       </div>

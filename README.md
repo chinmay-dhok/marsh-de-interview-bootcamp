@@ -22,7 +22,7 @@ This repository ships with a full **10-Module Zero-Jargon Interactive Web Academ
 - **Module 05:** PySpark From Scratch — Partitions, Lazy Evaluation, Broadcast Joins & Solving the *"199/200 Stuck Task"* Data Skew Question
 - **Module 06:** 6 Production SQL Queries (`QUALIFY`, SCD Type 2 `LEAD()`, Point-in-Time As-Of Join, Rolling 3-Yr Loss Ratio, Sector Z-Score, IBNR Cohort Triangle)
 - **Module 07:** Cloud Rosetta Stone (**GCP Hands-On ↔ Databricks Interview Equivalents**), Docker & CI/CD Demystified
-- **Module 08:** Copy-Paste Terminal Labs, **GCP `Learning and Development` (`thermal-land-515913-t2`) Least-Privilege IAM Setup**, **14 Automated `pytest` Cases**, & **5 Break-and-Fix Missions**
+- **Module 08:** Copy-Paste Terminal Labs, **GCP `Learning and Development` (`YOUR_GCP_PROJECT_ID`) Least-Privilege IAM Setup**, **14 Automated `pytest` Cases**, & **5 Break-and-Fix Missions**
 - **Module 09:** Saturday–Sunday 1:00 PM Interactive Checklist + **8 Junior-vs-Senior Marsh Interview Flashcards**
 - **Built-in Dictionary:** Searchable 15-term **Zero-Jargon Glossary** + Mobile-first Dark/Light theme toggle.
 

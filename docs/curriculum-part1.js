@@ -306,15 +306,15 @@ def get_client_risk_profile(client_id: str):
       <div class="section-block">
         <div class="section-title">☁️ Step 3: Folder 2 — Query Google BigQuery &amp; Cloud Storage Straight From Postman!</div>
         <div class="card">
-          <p style="margin-bottom:10px;">Want an unforgettable "Aha!" moment? Even Google Cloud Console is just a pretty website calling Google REST APIs! Here is how you call <strong>Google BigQuery's REST API</strong> directly from Postman on project <code>thermal-land-515913-t2</code>:</p>
+          <p style="margin-bottom:10px;">Want an unforgettable "Aha!" moment? Even Google Cloud Console is just a pretty website calling Google REST APIs! Here is how you call <strong>Google BigQuery's REST API</strong> directly from Postman on project <code>YOUR_GCP_PROJECT_ID</code>:</p>
           <ol>
             <li>In your laptop terminal (after <code>gcloud auth login</code>), run:<br/><code>gcloud auth print-access-token</code></li>
             <li>Copy the temporary 60-minute token printed in terminal.</li>
-            <li>In Postman, click our Collection name → click the <strong>Variables</strong> tab → paste your token into <code>gcp_token</code> (notice <code>gcp_project_id</code> is already pre-set to <code>thermal-land-515913-t2</code>!) and press <strong>Save</strong>.</li>
+            <li>In Postman, click our Collection name → click the <strong>Variables</strong> tab → paste your token into <code>gcp_token</code> and replace <code>YOUR_GCP_PROJECT_ID</code> in <code>gcp_project_id</code> with your own GCP Project ID, then press <strong>Save</strong>.</li>
             <li>Open request <strong>2.2 Google BigQuery REST API — Execute Live SQL Over HTTP!</strong> and click <strong>Send</strong>!</li>
           </ol>
           <div class="code-wrap">
-            <div class="code-header"><span>POST https://bigquery.googleapis.com/bigquery/v2/projects/thermal-land-515913-t2/queries</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <div class="code-header"><span>POST https://bigquery.googleapis.com/bigquery/v2/projects/YOUR_GCP_PROJECT_ID/queries</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
             <pre class="code-body">{
   "query": "SELECT 'Marsh DE Bootcamp' AS platform, CURRENT_TIMESTAMP() AS executed_at, 65.0 AS target_loss_ratio_pct",
   "useLegacySql": false

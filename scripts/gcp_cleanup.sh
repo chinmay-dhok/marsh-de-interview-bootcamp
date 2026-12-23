@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # One-Command Post-Interview GCP Cleanup (Zero Residual Billing!)
-# Defaults to GCP Project: thermal-land-515913-t2
+# Defaults to GCP Project: YOUR_GCP_PROJECT_ID
 # ==============================================================================
 set -euo pipefail
 
-PROJECT_ID="${1:-thermal-land-515913-t2}"
+PROJECT_ID="${1:-YOUR_GCP_PROJECT_ID}"
 REGION="asia-south1"
 BUCKET_NAME="${PROJECT_ID}-marsh-risk-medallion"
 BQ_DATASET="marsh_risk_gold"
