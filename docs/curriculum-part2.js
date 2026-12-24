@@ -293,26 +293,26 @@ export PROJECT_ID="YOUR_GCP_PROJECT_ID"  # replace with your real project ID
 
 # 1. Sign in to Google Cloud with your Google account
 gcloud auth login
-gcloud config set project "${PROJECT_ID}"
+gcloud config set project "\${PROJECT_ID}"
 
 # 2. Use your Project IAM Admin permission to grant yourself Least-Privilege DE roles
 MY_EMAIL="$(gcloud config get-value account)"
-for ROLE in \
-  roles/serviceusage.serviceUsageAdmin \
-  roles/storage.admin \
-  roles/bigquery.admin \
-  roles/dataproc.editor \
-  roles/run.admin \
-  roles/cloudbuild.builds.editor \
-  roles/artifactregistry.admin \
+for ROLE in \\
+  roles/serviceusage.serviceUsageAdmin \\
+  roles/storage.admin \\
+  roles/bigquery.admin \\
+  roles/dataproc.editor \\
+  roles/run.admin \\
+  roles/cloudbuild.builds.editor \\
+  roles/artifactregistry.admin \\
   roles/iam.serviceAccountUser; do
-  gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
-    --member="user:${MY_EMAIL}" \
-    --role="${ROLE}"
+  gcloud projects add-iam-policy-binding "\${PROJECT_ID}" \\
+    --member="user:\${MY_EMAIL}" \\
+    --role="\${ROLE}"
 done
 
 # 3. Deploy GCS Lakehouse + Dataproc Serverless PySpark + BigQuery + Cloud Run API!
-./scripts/gcp_setup.sh "${PROJECT_ID}"</pre>
+./scripts/gcp_setup.sh "\${PROJECT_ID}"</pre>
           </div>
         </div>
       </div>
