@@ -238,7 +238,7 @@ ORDER BY accident_quarter;</pre>
             <h3>🤖 What is CI/CD? (<code>.github/workflows/ci.yml</code>)</h3>
             <p style="margin-bottom:8px;"><strong>CI = Continuous Integration</strong>, <strong>CD = Continuous Deployment</strong>.</p>
             <p>In your repo, every time you run <code>git push</code>, two automated cloud workflows wake up on GitHub's servers:<br/>
-            1. <code>ci.yml</code>: Installs Python, builds Bronze→Silver→Gold, and runs all <strong>12 pytest tests</strong>.<br/>
+            1. <code>ci.yml</code>: Installs Python, builds Bronze→Silver→Gold, and runs all <strong>14 pytest tests</strong>.<br/>
             2. <code>deploy-pages.yml</code>: Publishes this exact Learning Academy website live to the internet via <strong>GitHub Pages</strong>!</p>
           </div>
         </div>
@@ -318,7 +318,7 @@ done
       </div>
 
       <div class="section-block">
-        <div class="section-title">✅ What Do the 12 Automated Test Cases (<code>TC-01</code> to <code>TC-12</code>) Verify?</div>
+        <div class="section-title">What Do the 14 Automated Test Cases Verify?</div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -424,7 +424,7 @@ def list_quarantined_claims():
         <div class="section-title">Sprint Checklist (Saved Automatically in Browser)</div>
         <div class="grid-3">
           <div class="card">
-            <span class="badge badge-bronze">Block 1 • Sat 9:00 AM – 12:00 PM</span>
+            <span class="badge badge-bronze">Block 1 · Core Concepts</span>
             <h3 style="margin-top:8px;">Concepts + Local Pipeline</h3>
             <label class="check-row"><input type="checkbox" class="sprint-cb" onchange="syncChecklist()"/><span class="check-text">Read Modules 00, 01, 02 &amp; play with API + Insurance Simulators</span></label>
             <label class="check-row"><input type="checkbox" class="sprint-cb" onchange="syncChecklist()"/><span class="check-text">Clone repo locally, setup <code>.venv</code>, run <code>medallion_core</code> &amp; <code>pytest -v</code></span></label>
@@ -433,7 +433,7 @@ def list_quarantined_claims():
           </div>
 
           <div class="card">
-            <span class="badge badge-silver">Block 2 • Sat 1:30 PM – 6:30 PM</span>
+            <span class="badge badge-silver">Block 2 · PySpark, SQL &amp; GCP</span>
             <h3 style="margin-top:8px;">PySpark, SQL &amp; GCP Cloud</h3>
             <label class="check-row"><input type="checkbox" class="sprint-cb" onchange="syncChecklist()"/><span class="check-text">Study Module 04 (PySpark Skew/Broadcast) &amp; Module 05 (6 SQL Queries)</span></label>
             <label class="check-row"><input type="checkbox" class="sprint-cb" onchange="syncChecklist()"/><span class="check-text">Complete <strong>Mission 2</strong> (Fix Point-in-Time SCD Type 2 join)</span></label>
@@ -442,7 +442,7 @@ def list_quarantined_claims():
           </div>
 
           <div class="card">
-            <span class="badge badge-gold">Block 3 • Sun 8:30 AM – 1:00 PM</span>
+            <span class="badge badge-gold">Block 3 · Deploy &amp; Interview Prep</span>
             <h3 style="margin-top:8px;">API Deploy &amp; Mock Interview</h3>
             <label class="check-row"><input type="checkbox" class="sprint-cb" onchange="syncChecklist()"/><span class="check-text">Complete <strong>Mission 3</strong> (Build <code>GET /api/v1/quarantine</code> endpoint)</span></label>
             <label class="check-row"><input type="checkbox" class="sprint-cb" onchange="syncChecklist()"/><span class="check-text">Verify live Cloud Run API URL &amp; GitHub Actions green checkmarks</span></label>
@@ -453,7 +453,7 @@ def list_quarantined_claims():
       </div>
 
       <div class="section-block">
-        <div class="section-title">🎤 Marsh Interview Flashcards (Junior Answer to Avoid vs. Winning Answer)</div>
+        <div class="section-title">Scenario Interview Flashcards (Junior Answer to Avoid vs. Strong Answer)</div>
 
         <div class="accordion">
           <button class="accordion-head" onclick="toggleAcc(this)">

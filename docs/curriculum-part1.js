@@ -11,7 +11,7 @@ window.GLOSSARY_TERMS = [
   { term: "Idempotency", analogy: "Pressing an Elevator Button 5 Times", def: "Running the exact same data pipeline 3 times in a row produces the exact same clean result—never double-counting rows or money." },
   { term: "Dead-Letter / Quarantine Table", analogy: "Airport Security Secondary Inspection Room", def: "Instead of crashing the whole pipeline or silently deleting corrupt rows (like negative -£45k claims), bad rows are diverted into silver.quarantine_claims with a reason tag." },
   { term: "Docker Container", analogy: "Sealed Shipping Container", def: "Bundles your Python version, libraries, and code into one portable box so it runs identically on your laptop and on Google Cloud Run." },
-  { term: "CI/CD (GitHub Actions)", analogy: "Automated Factory Quality Inspector", def: "Every time you git push code to GitHub, a cloud robot automatically boots up, runs your pipeline, and executes all 12 pytest checks to catch bugs immediately." },
+  { term: "CI/CD (GitHub Actions)", analogy: "Automated Factory Quality Inspector", def: "Every time you git push code to GitHub, a cloud robot automatically boots up, runs your pipeline, and executes all 14 pytest checks to catch bugs immediately." },
   { term: "Loss Ratio (Insurance)", analogy: "Claims Out vs. Premiums In", def: "Incurred Losses divided by Earned Premium. Around 60–65% is healthy in commercial insurance; >80% means the insurer is losing money after expenses." },
   { term: "Earned vs. Written Premium", analogy: "Netflix Annual Subscription Recognized Month-by-Month", def: "If a client pays £365k on Jan 1 for a full year, by July 1 only ~50% (£182.5k) is 'Earned'. Always divide claims by Earned Premium!" }
 ];
@@ -329,7 +329,7 @@ def get_client_risk_profile(client_id: str):
         <div class="tip-box">
           Notice in Postman's right-hand onboarding guide: <em>"Instead of hardcoding a URL in every request, store it as <code>{{base_url}}</code>!"</em><br/>
           • While testing on your laptop, keep <code>base_url = http://127.0.0.1:8000</code> and run all 6 requests in <strong>Folder 3</strong>.<br/>
-          • Once you deploy to Google Cloud Run on Sunday morning, simply change <code>base_url</code> to your public <code>https://marsh-risk-api-...run.app</code> link—and all 6 Postman requests instantly test your live cloud production server!
+          • Once you deploy to Google Cloud Run, simply change <code>base_url</code> to your public <code>https://marsh-risk-api-...run.app</code> link—and all 6 Postman requests instantly test your live cloud production server!
         </div>
       </div>
     `

@@ -1,35 +1,30 @@
-# Marsh Commercial Risk & Claims Medallion Platform 🛡️📊
+# DataSkills — Commercial Risk & Claims Medallion Platform
 
 [![Marsh Risk Medallion CI](https://github.com/chinmay-dhok/marsh-de-interview-bootcamp/actions/workflows/ci.yml/badge.svg)](https://github.com/chinmay-dhok/marsh-de-interview-bootcamp/actions/workflows/ci.yml)
-[![Live Learning Academy](https://img.shields.io/badge/Live_Academy-bootcamp.chinmaydhok.com-0284c7?style=flat&logo=cloudflare&logoColor=white)](https://bootcamp.chinmaydhok.com/)
+[![Live Learning Academy](https://img.shields.io/badge/Live_Academy-bootcamp.chinmaydhok.com-0b57d0?style=flat&logo=cloudflare&logoColor=white)](https://bootcamp.chinmaydhok.com/)
+[![Part of CyberSkills](https://img.shields.io/badge/CyberSkills-learning.chinmaydhok.com-146c2e?style=flat)](https://learning.chinmaydhok.com/)
 
-> **📱 [Click Here to Open the Live Interactive Visual Learning Academy → `bootcamp.chinmaydhok.com`](https://bootcamp.chinmaydhok.com/)**
-> *(Works smoothly on Mobile, Tablet & Desktop!)*
+> **[Open the Live Interactive Academy → `bootcamp.chinmaydhok.com`](https://bootcamp.chinmaydhok.com/)** · Companion Data Engineering track inside [CyberSkills Academy](https://learning.chinmaydhok.com/)
 
-An end-to-end **Commercial Insurance Data Engineering, Actuarial Risk Modelling & FastAPI Serving** bootcamp repository + **Interactive GitHub Pages Visual Academy**, crafted for transitioning from **Data Analytics → Data Engineering** at **Marsh (Risk Consulting)**.
+An end-to-end **Commercial Insurance Data Engineering, Actuarial Risk Modelling & FastAPI Serving** project + **10-Module Interactive Web Academy** built on the unified Google Skills / CyberSkills Material 3 design system.
 
 ---
 
-## 🌐 Live Visual Learning Academy (GitHub Pages Ready!)
+## Live Interactive Academy (Cloudflare Pages)
 
-This repository ships with a full **10-Module Zero-Jargon Interactive Web Academy** inside [`docs/`](./docs/index.html) deployed automatically via [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml):
+This repository ships with a full **10-Module Zero-Jargon Interactive Web Academy** inside [`docs/`](./docs/index.html) published via Cloudflare Pages at [`bootcamp.chinmaydhok.com`](https://bootcamp.chinmaydhok.com/):
 
-- **Module 00:** From Data Analyst (Excel / Power BI) → Marsh Data Engineer
+- **Module 00:** From Data Analyst (Excel / Power BI) → Data Engineer
 - **Module 01:** *"What is an API?"* — Restaurant Waiter Analogy + **Live In-Browser HTTP/JSON Request Simulator** + Annotated FastAPI Walkthrough
-- **Module 02:** **Postman Step-by-Step + Free Google & Public APIs Lab** — 1-click downloadable **13-Request Postman Collection**, zero-key live FX/Weather/Google Books/Google Discovery APIs, and running **BigQuery SQL over HTTP** directly from Postman!
+- **Module 02:** **Postman Step-by-Step + Free Google & Public APIs Lab** — 1-click downloadable **13-Request Postman Collection**, zero-key live FX/Weather/Google Books/Google Discovery APIs, and **BigQuery SQL over HTTP**
 - **Module 03:** Commercial Insurance & Risk Math — **Interactive Deductible, Limit, Loss Ratio & Bühlmann Credibility Slider Simulator**
 - **Module 04:** Medallion Architecture (Bronze → Silver → Gold) + **Interactive 4-Bug Before/After Record Inspector**
-- **Module 05:** PySpark From Scratch — Partitions, Lazy Evaluation, Broadcast Joins & Solving the *"199/200 Stuck Task"* Data Skew Question
+- **Module 05:** PySpark From Scratch — Partitions, Lazy Evaluation, Broadcast Joins & Solving Data Skew
 - **Module 06:** 6 Production SQL Queries (`QUALIFY`, SCD Type 2 `LEAD()`, Point-in-Time As-Of Join, Rolling 3-Yr Loss Ratio, Sector Z-Score, IBNR Cohort Triangle)
-- **Module 07:** Cloud Rosetta Stone (**GCP Hands-On ↔ Databricks Interview Equivalents**), Docker & CI/CD Demystified
-- **Module 08:** Copy-Paste Terminal Labs, **GCP `Learning and Development` (`YOUR_GCP_PROJECT_ID`) Least-Privilege IAM Setup**, **14 Automated `pytest` Cases**, & **5 Break-and-Fix Missions**
-- **Module 09:** Saturday–Sunday 1:00 PM Interactive Checklist + **8 Junior-vs-Senior Marsh Interview Flashcards**
-- **Built-in Dictionary:** Searchable 15-term **Zero-Jargon Glossary** + Mobile-first Dark/Light theme toggle.
-
-### How to Enable GitHub Pages (Takes 15 Seconds After Pushing)
-1. Go to your GitHub Repository → **Settings** → **Pages** (left sidebar).
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Your live website goes online automatically at `https://<your-username>.github.io/<repo-name>/`!
+- **Module 07:** Cloud Rosetta Stone (**GCP Hands-On ↔ Databricks Equivalents**), Docker & CI/CD Demystified
+- **Module 08:** Copy-Paste Terminal Labs, Least-Privilege GCP IAM Setup, **14 Automated `pytest` Cases**, & **5 Break-and-Fix Missions**
+- **Module 09:** Self-Paced Sprint Checklist + **Scenario Interview Flashcards**
+- **Interactive Extras:** **7 Module Self-Check Quizzes (`+50 XP`)**, live XP counter, searchable 15-term **Zero-Jargon Glossary**, and unified **Light / Dark segmented toggle**.
 
 ---
 
@@ -89,7 +84,7 @@ python3 -m venv .venv
 ```text
 marsh-de-interview-bootcamp/
 ├── .github/workflows/
-│   ├── ci.yml                      # Automated pipeline + 12 pytest checks on every push
+│   ├── ci.yml                      # Automated pipeline + 14 pytest checks on every push
 │   └── deploy-pages.yml            # Auto-deploys docs/ Interactive Academy to GitHub Pages
 ├── docs/                           # Interactive Visual Learning Academy (GitHub Pages site)
 │   ├── index.html                  # App shell, progress tracker, theme toggle & glossary modal
