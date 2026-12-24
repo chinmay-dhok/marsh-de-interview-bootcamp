@@ -1,9 +1,9 @@
 # Marsh Commercial Risk & Claims Medallion Platform 🛡️📊
 
 [![Marsh Risk Medallion CI](https://github.com/chinmay-dhok/marsh-de-interview-bootcamp/actions/workflows/ci.yml/badge.svg)](https://github.com/chinmay-dhok/marsh-de-interview-bootcamp/actions/workflows/ci.yml)
-[![Live Learning Academy](https://img.shields.io/badge/Live_Academy-GitHub_Pages-0284c7?style=flat&logo=github)](https://chinmay-dhok.github.io/marsh-de-interview-bootcamp/)
+[![Live Learning Academy](https://img.shields.io/badge/Live_Academy-bootcamp.chinmaydhok.com-0284c7?style=flat&logo=cloudflare&logoColor=white)](https://bootcamp.chinmaydhok.com/)
 
-> **📱 [Click Here to Open the Live Interactive Visual Learning Academy → `chinmay-dhok.github.io/marsh-de-interview-bootcamp`](https://chinmay-dhok.github.io/marsh-de-interview-bootcamp/)**
+> **📱 [Click Here to Open the Live Interactive Visual Learning Academy → `bootcamp.chinmaydhok.com`](https://bootcamp.chinmaydhok.com/)**
 > *(Works smoothly on Mobile, Tablet & Desktop!)*
 
 An end-to-end **Commercial Insurance Data Engineering, Actuarial Risk Modelling & FastAPI Serving** bootcamp repository + **Interactive GitHub Pages Visual Academy**, crafted for transitioning from **Data Analytics → Data Engineering** at **Marsh (Risk Consulting)**.
