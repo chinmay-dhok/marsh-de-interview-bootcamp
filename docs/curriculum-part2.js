@@ -186,7 +186,7 @@ ORDER BY accident_quarter;</pre>
             <thead>
               <tr>
                 <th>Pipeline Layer</th>
-                <th>What You Run on GCP This Weekend</th>
+                <th>Hands-On GCP Implementation</th>
                 <th>Exact Databricks Term to Use in Interview</th>
               </tr>
             </thead>
@@ -254,7 +254,7 @@ ORDER BY accident_quarter;</pre>
     summary: "Copy-paste terminal commands, live API ingestion, GCP project (YOUR_GCP_PROJECT_ID) IAM setup, all 14 automated Test Cases, and 5 Break-and-Fix Missions.",
     html: `
       <div class="tip-box">
-        <strong>🛠️ Golden Rule of This Weekend:</strong> Don't just read! Open VS Code / Terminal, run the commands below, test in Postman, watch the 14 green checkmarks appear, and complete the <strong>5 Hands-On Missions</strong>.
+        <strong>Golden Rule of This Track:</strong> Don't just read! Open VS Code / Terminal, run the commands below, test in Postman, watch the 14 green checkmarks appear, and complete the <strong>5 Hands-On Missions</strong>.
       </div>
 
       <div class="section-block">
@@ -416,12 +416,12 @@ def list_quarantined_claims():
     id: "m8-weekend-plan-and-qa",
     num: "09",
     group: "Hands-On Practical Build",
-    title: "Weekend Schedule & Marsh Interview Flashcards",
-    duration: "Finish Sun 1:00 PM",
-    summary: "Interactive Saturday + Sunday Morning checklist (saved in browser) and 12 real interview questions comparing Junior vs. Senior Marsh answers.",
+    title: "Sprint Schedule & DE Interview Flashcards",
+    duration: "Self-paced sprint",
+    summary: "Interactive build checklist (saved in your browser) and 12 scenario interview questions comparing Junior vs. Senior Data Engineering answers.",
     html: `
       <div class="section-block">
-        <div class="section-title">🗓️ Hour-by-Hour Gameplan (Finish Confidently by Sunday 1:00 PM!)</div>
+        <div class="section-title">Sprint Checklist (Saved Automatically in Browser)</div>
         <div class="grid-3">
           <div class="card">
             <span class="badge badge-bronze">Block 1 • Sat 9:00 AM – 12:00 PM</span>

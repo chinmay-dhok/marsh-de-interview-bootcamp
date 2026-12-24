@@ -73,11 +73,11 @@ window.MODULES_PART_1 = [
       </div>
 
       <div class="section-block">
-        <div class="section-title">🏢 Who is Marsh, and What Are We Building This Weekend?</div>
+        <div class="section-title">Case Study: Commercial Insurance Risk Consulting</div>
         <div class="grid-2">
           <div class="card">
-            <h3>🌍 About Marsh (Pune — Yerawada)</h3>
-            <p style="margin-bottom:10px;"><strong>Marsh</strong> (formerly Marsh McLennan, NYSE: MRSH, $27B revenue) is the world's #1 insurance broker and risk advisor. When giant companies (logistics fleets, retail chains, factories, banks) buy insurance against fires, cyberattacks, floods, or truck crashes, Marsh's <strong>Risk Consulting &amp; UK Analytics</strong> team uses data + statistics to:</p>
+            <h3>Industry Context (Risk &amp; Claims Analytics)</h3>
+            <p style="margin-bottom:10px;">When large enterprises (logistics fleets, retail chains, manufacturers, banks) buy insurance against fires, cyberattacks, floods, or fleet accidents, <strong>Risk Consulting &amp; Analytics</strong> teams combine data engineering with actuarial statistics to:</p>
             <ul>
               <li>Calculate whether a client's claims are unusually high (<strong>Loss Ratio</strong>)</li>
               <li>Predict next year's expected losses (<strong>Risk Modelling</strong>)</li>
@@ -85,14 +85,14 @@ window.MODULES_PART_1 = [
             </ul>
           </div>
           <div class="card">
-            <h3>🚀 Your Weekend Portfolio Project</h3>
-            <p style="margin-bottom:10px;">Instead of memorizing dry definitions, by <strong>Sunday 1:00 PM</strong> you will have built and deployed on your own GitHub + Google Cloud:</p>
+            <h3>End-to-End Portfolio Project</h3>
+            <p style="margin-bottom:10px;">Instead of memorizing dry definitions, across these 10 modules you will build and deploy on your own GitHub + Google Cloud:</p>
             <ul>
               <li><strong>Bronze → Silver → Gold Medallion Pipeline</strong> processing messy UK Commercial Insurance policies &amp; claims</li>
               <li><strong>PySpark Distributed Job</strong> running on Google Cloud Dataproc Serverless</li>
               <li><strong>6 Advanced SQL Queries</strong> running on Google BigQuery</li>
               <li><strong>Bühlmann Statistical Risk Model</strong> + <strong>Live FastAPI Server</strong> on Google Cloud Run</li>
-              <li><strong>12 Automated Pytest Checks</strong> running automatically in GitHub Actions</li>
+              <li><strong>14 Automated Pytest Checks</strong> running automatically in GitHub Actions</li>
             </ul>
           </div>
         </div>

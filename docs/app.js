@@ -1,6 +1,79 @@
 const ALL_MODULES = [...(window.MODULES_PART_1 || []), ...(window.MODULES_PART_2 || [])];
 let currentIdx = 0;
 
+const MODULE_QUIZZES = {
+  "m0-welcome": {
+    q: "Why does a Data Engineer route corrupt negative claims to a Quarantine table instead of filtering them out with WHERE paid >= 0?",
+    options: [
+      "Silently dropping rows hides broken feeds from Finance; quarantine isolates bad rows with a reason tag for audit.",
+      "Filtering with WHERE is slower in SQL than writing a separate table.",
+      "Negative rows are always valid premiums in commercial insurance."
+    ],
+    ans: 0,
+    exp: "Quarantine / Dead-Letter tables protect Gold analytics without losing audit visibility into upstream broker or EDI feed bugs."
+  },
+  "m1-api-zero-to-hero": {
+    q: "A client calls POST /api/v1/simulate-deductible with a deductible larger than the policy limit. Which HTTP status code fits best?",
+    options: [
+      "200 OK with zero savings",
+      "422 Unprocessable Entity (validation rejected before hitting the database)",
+      "500 Internal Server Error"
+    ],
+    ans: 1,
+    exp: "422 signals syntactically valid JSON that fails business-rule validation — catching errors cleanly at the API layer."
+  },
+  "m2-marsh-insurance-domain": {
+    q: "When computing a commercial client's Loss Ratio mid-year, which denominator should you divide Incurred Losses by?",
+    options: [
+      "Written Premium (full annual contract)",
+      "Earned Premium (portion of coverage already elapsed)",
+      "Policy Limit"
+    ],
+    ans: 1,
+    exp: "Earned Premium matches the time window in which claims occurred, avoiding artificially low mid-year loss ratios."
+  },
+  "m3-medallion-architecture": {
+    q: "A policy limit changed from £5M to £6M in June. Why use SCD Type 2 instead of overwriting the row?",
+    options: [
+      "So February claims are still evaluated against February's £5M limit via valid_from / valid_to dates.",
+      "Because Parquet does not support numeric columns.",
+      "To double the total written premium in Gold."
+    ],
+    ans: 0,
+    exp: "SCD Type 2 preserves point-in-time historical truth — essential for insurance audits and accurate actuarial modeling."
+  },
+  "m4-pyspark-mastery": {
+    q: "When joining 100M claim events with a tiny 5-row currency FX table, how do you prevent an expensive shuffle?",
+    options: [
+      "Use a Broadcast Join so every executor gets a tiny local copy.",
+      "Convert both tables to CSV first.",
+      "Drop the FX table and hardcode GBP."
+    ],
+    ans: 0,
+    exp: "Broadcast joins eliminate network shuffling of the large table and drastically reduce Spark stage runtime."
+  },
+  "m5-complex-sql": {
+    q: "Which SQL window function selects the single latest reserve update per claim_id without double-counting prior events?",
+    options: [
+      "SUM(paid_amount) GROUP BY claim_id",
+      "ROW_NUMBER() OVER (PARTITION BY claim_id ORDER BY event_timestamp DESC) = 1",
+      "COUNT(*) OVER ()"
+    ],
+    ans: 1,
+    exp: "ROW_NUMBER() = 1 keeps strictly the newest snapshot per claim so reserve revisions never stack on top of each other."
+  },
+  "m6-cloud-databricks-devops": {
+    q: "In Databricks terminology, what is the closest equivalent to GCP's Parquet + BigQuery + quarantine filter pattern?",
+    options: [
+      "Delta Lake + Unity Catalog + Delta Live Tables expectations",
+      "Compute Engine VM + cron script",
+      "Cloud DNS + Cloud Load Balancing"
+    ],
+    ans: 0,
+    exp: "Both stacks run Apache Spark under the hood — translating your GCP pipeline directly into Databricks Lakeflow / Delta terminology."
+  }
+};
+
 const API_SCENARIOS = {
   health: {
     method: "GET",
@@ -88,7 +161,7 @@ const PLANTED_BUGS = [
   },
   {
     title: "Bug #2: Out-of-Order / Late Claim Reserve Update (CLM-5001)",
-    why: "In February, adjuster estimated £45k paid + £120k reserve (£165k). In May, medical/repair bills rose to £135k paid + £80k reserve (£215k). Summing both rows would fake £380k in losses!",
+    why: "In February, adjuster estimated £45k paid + £120k reserve (£165k). In May, bills rose to £135k paid + £80k reserve (£215k). Summing both rows would fake £380k in losses!",
     before: "event_id | claim_id | event_timestamp      | paid_amount | case_reserve\n---------|----------|----------------------|-------------|-------------\nEVT-9001 | CLM-5001 | 2026-02-16T10:00:00Z |   45,000.00 |   120,000.00\nEVT-9002 | CLM-5001 | 2026-05-20T16:30:00Z |  135,000.00 |    80,000.00",
     after: "-- ROW_NUMBER() OVER (PARTITION BY claim_id ORDER BY event_timestamp DESC) = 1\nclaim_id | latest_event_id | gross_incurred_gbp | deductible_gbp | insured_loss_gbp\n---------|-----------------|--------------------|----------------|-----------------\nCLM-5001 | EVT-9002        |         215,000.00 |      25,000.00 |       190,000.00"
   },
@@ -100,7 +173,7 @@ const PLANTED_BUGS = [
   },
   {
     title: "Bug #4: Mid-Year Policy Endorsement (SCD Type 2 History)",
-    why: "Severn Logistics added more trucks on June 1, raising premium £480k -> £540k and limit £5M -> £6M. SCD Type 2 keeps BOTH versions with valid_from and valid_to dates!",
+    why: "Severn Logistics added trucks on June 1, raising premium £480k -> £540k and limit £5M -> £6M. SCD Type 2 keeps BOTH versions with valid_from and valid_to dates!",
     before: "policy_id    | version | limit     | updated_at\n-------------|---------|-----------|---------------------\nPOL-2026-001 | 1       | 5,000,000 | 2026-01-01T09:00:00Z\nPOL-2026-001 | 2       | 6,000,000 | 2026-06-01T14:30:00Z",
     after: "policy_id    | ver | limit     | valid_from           | valid_to             | is_current\n-------------|-----|-----------|----------------------|----------------------|-----------\nPOL-2026-001 | 1   | 5,000,000 | 2026-01-01T09:00:00Z | 2026-06-01T14:30:00Z | FALSE\nPOL-2026-001 | 2   | 6,000,000 | 2026-06-01T14:30:00Z | NULL                 | TRUE"
   }
@@ -109,6 +182,23 @@ const PLANTED_BUGS = [
 function getReadModules() {
   try { return JSON.parse(localStorage.getItem("marsh_academy_read_v2") || "[]"); }
   catch { return []; }
+}
+
+function getSolvedQuizzes() {
+  try { return JSON.parse(localStorage.getItem("dataskills_quizzes_v1") || "{}"); }
+  catch { return {}; }
+}
+
+function updateHeaderXP() {
+  const readCount = getReadModules().length;
+  const quizCount = Object.values(getSolvedQuizzes()).filter(Boolean).length;
+  let checked = 0;
+  try {
+    checked = JSON.parse(localStorage.getItem("marsh_sprint_cb_v2") || "[]").filter(Boolean).length;
+  } catch {}
+  const xp = readCount * 100 + quizCount * 50 + checked * 25;
+  const el = document.getElementById("hdr-xp-val");
+  if (el) el.textContent = String(xp);
 }
 
 function markCurrentRead() {
@@ -136,7 +226,7 @@ function renderSidebar() {
     const isDone = read.has(m.id) ? "completed" : "";
     const badgeTxt = read.has(m.id) ? "✓" : m.num;
     html += `
-      <button class="nav-item ${isAct} ${isDone}" onclick="goModule(${idx})">
+      <button class="nav-item ${isAct} ${isDone}" onclick="goModule(${idx})" type="button">
         <span class="nav-num">${badgeTxt}</span>
         <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.title}</span>
       </button>
@@ -146,7 +236,8 @@ function renderSidebar() {
 
   const pct = Math.round((read.size / ALL_MODULES.length) * 100);
   document.getElementById("overall-progress-fill").style.width = pct + "%";
-  document.getElementById("overall-progress-txt").textContent = `${read.size}/${ALL_MODULES.length} Modules (${pct}%)`;
+  document.getElementById("overall-progress-txt").textContent = `${read.size}/${ALL_MODULES.length} (${pct}%)`;
+  updateHeaderXP();
 }
 
 function goModule(idx) {
@@ -156,32 +247,74 @@ function goModule(idx) {
   closeMobileSidebar();
 }
 
+function renderQuizHTML(modId) {
+  const q = MODULE_QUIZZES[modId];
+  if (!q) return "";
+  const solved = !!getSolvedQuizzes()[modId];
+  return `
+    <section class="quiz-card" id="quiz-card-${modId}">
+      <div class="quiz-kicker">Quick Self-Check · +50 XP ${solved ? "· Completed" : ""}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-opts">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-opt" type="button" onclick="answerQuiz('${modId}', ${i}, this)">${opt}</button>
+        `).join("")}
+      </div>
+      <div class="quiz-exp" id="quiz-exp-${modId}"></div>
+    </section>
+  `;
+}
+
+function answerQuiz(modId, choiceIdx, btn) {
+  const q = MODULE_QUIZZES[modId];
+  if (!q) return;
+  const card = document.getElementById("quiz-card-" + modId);
+  const btns = card.querySelectorAll(".quiz-opt");
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add("is-correct");
+    else if (i === choiceIdx) b.classList.add("is-wrong");
+  });
+  const exp = document.getElementById("quiz-exp-" + modId);
+  const correct = choiceIdx === q.ans;
+  exp.textContent = (correct ? "Correct! " : "Not quite. ") + q.exp;
+  if (correct) {
+    const solved = getSolvedQuizzes();
+    solved[modId] = true;
+    localStorage.setItem("dataskills_quizzes_v1", JSON.stringify(solved));
+    updateHeaderXP();
+  }
+}
+
 function renderModule(idx, scrollTop = true) {
   const m = ALL_MODULES[idx];
   const read = new Set(getReadModules());
   const isDone = read.has(m.id);
 
   const prevBtn = idx > 0
-    ? `<button class="action-btn" onclick="goModule(${idx - 1})">← ${ALL_MODULES[idx - 1].num}: Previous</button>`
+    ? `<button class="action-btn" onclick="goModule(${idx - 1})" type="button"><span class="material-symbols-outlined">arrow_back</span> Previous</button>`
     : `<span></span>`;
 
   const nextBtn = idx < ALL_MODULES.length - 1
-    ? `<button class="action-btn primary" onclick="autoCompleteAndNext(${idx})">Mark Complete & Next: ${ALL_MODULES[idx + 1].title.slice(0, 26)}… →</button>`
-    : `<button class="action-btn primary" onclick="markCurrentRead()">🎉 ${isDone ? "Completed!" : "Finish Bootcamp!"}</button>`;
+    ? `<button class="action-btn primary" onclick="autoCompleteAndNext(${idx})" type="button">Complete &amp; Next <span class="material-symbols-outlined">arrow_forward</span></button>`
+    : `<button class="action-btn primary" onclick="markCurrentRead()" type="button"><span class="material-symbols-outlined">verified</span> ${isDone ? "Completed" : "Finish Track"}</button>`;
 
   document.getElementById("module-container").innerHTML = `
     <div class="module-hero">
-      <div class="module-kicker">Module ${m.num} • ${m.group}</div>
+      <div class="module-kicker">Module ${m.num} · ${m.group}</div>
       <h2>${m.title}</h2>
       <p>${m.summary}</p>
       <div class="meta-pills">
-        <span class="meta-pill">⏱ ${m.duration}</span>
-        <button class="meta-pill" style="cursor:pointer;border-color:${isDone ? 'var(--emerald)' : 'var(--border)'};color:${isDone ? 'var(--emerald)' : 'var(--text-secondary)'}" onclick="markCurrentRead()">
-          ${isDone ? "✓ Completed (Click to undo)" : "○ Mark Module Complete"}
+        <span class="meta-pill"><span class="material-symbols-outlined">schedule</span> ${m.duration}</span>
+        <span class="meta-pill"><span class="material-symbols-outlined">bolt</span> +100 XP</span>
+        <button class="meta-pill ${isDone ? "is-done" : ""}" onclick="markCurrentRead()" type="button">
+          <span class="material-symbols-outlined">${isDone ? "check_circle" : "radio_button_unchecked"}</span>
+          ${isDone ? "Completed" : "Mark Complete"}
         </button>
       </div>
     </div>
     ${m.html}
+    ${renderQuizHTML(m.id)}
     <div class="module-nav-footer">
       ${prevBtn}
       ${nextBtn}
@@ -223,25 +356,23 @@ function fireSimulatedApi() {
   const out = document.getElementById("api-resp-body");
 
   for (let i = 1; i <= 4; i++) document.getElementById("hop-" + i).className = "hop-box";
-  out.textContent = "⏳ Sending HTTP Request over network...";
-  pill.textContent = "In Flight...";
+  out.textContent = "Sending HTTP Request...";
+  pill.textContent = "In Flight";
   pill.className = "badge badge-gold";
 
-  setTimeout(() => { document.getElementById("hop-1").classList.add("lit"); }, 100);
+  setTimeout(() => { document.getElementById("hop-1").classList.add("lit"); }, 90);
   setTimeout(() => {
     document.getElementById("hop-2").classList.add(!sc.ok && !sc.dbHit ? "lit-err" : "lit");
-  }, 300);
+  }, 260);
   setTimeout(() => {
-    if (sc.dbHit) {
-      document.getElementById("hop-3").classList.add(sc.ok ? "lit" : "lit-err");
-    }
-  }, 520);
+    if (sc.dbHit) document.getElementById("hop-3").classList.add(sc.ok ? "lit" : "lit-err");
+  }, 460);
   setTimeout(() => {
     document.getElementById("hop-4").classList.add(sc.ok ? "lit" : "lit-err");
     pill.textContent = "HTTP " + sc.status;
     pill.className = sc.ok ? "badge badge-get" : "badge badge-rose";
     out.textContent = sc.resp;
-  }, 750);
+  }, 680);
 }
 
 // Domain Simulator
@@ -302,11 +433,11 @@ function showBug(idx, el) {
     <p style="margin-bottom:12px;">${b.why}</p>
     <div class="grid-2">
       <div class="code-wrap" style="margin:0;">
-        <div class="code-header"><span style="color:#fb7185">BEFORE (Raw Messy Bronze)</span></div>
+        <div class="code-header"><span style="color:#f28b82">BEFORE (Raw Bronze)</span></div>
         <pre class="code-body">${b.before}</pre>
       </div>
       <div class="code-wrap" style="margin:0;">
-        <div class="code-header"><span style="color:#34d399">AFTER (Engineered Silver Output)</span></div>
+        <div class="code-header"><span style="color:#81c995">AFTER (Engineered Silver)</span></div>
         <pre class="code-body">${b.after}</pre>
       </div>
     </div>
@@ -322,7 +453,7 @@ function copyCode(btn) {
   const pre = btn.closest(".code-wrap").querySelector("pre");
   navigator.clipboard.writeText(pre.innerText).then(() => {
     const orig = btn.textContent;
-    btn.textContent = "✓ Copied!";
+    btn.textContent = "Copied";
     setTimeout(() => { btn.textContent = orig; }, 1400);
   });
 }
@@ -332,6 +463,7 @@ function syncChecklist() {
   const boxes = [...document.querySelectorAll(".sprint-cb")];
   localStorage.setItem("marsh_sprint_cb_v2", JSON.stringify(boxes.map(b => b.checked)));
   boxes.forEach(b => b.closest(".check-row").classList.toggle("checked", b.checked));
+  updateHeaderXP();
 }
 
 function restoreChecklist() {
@@ -348,6 +480,7 @@ function restoreChecklist() {
 function openGlossary() {
   document.getElementById("glossary-modal").classList.add("open");
   filterGlossary("");
+  setTimeout(() => document.getElementById("glossary-search-input")?.focus(), 40);
 }
 
 function closeGlossary() {
@@ -359,23 +492,30 @@ function filterGlossary(q) {
   const items = (window.GLOSSARY_TERMS || []).filter(
     t => t.term.toLowerCase().includes(query) || t.analogy.toLowerCase().includes(query) || t.def.toLowerCase().includes(query)
   );
-  document.getElementById("glossary-list").innerHTML = items.map(t => `
-    <div style="padding:12px 0;border-bottom:1px solid var(--border);">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <strong style="font-size:14.5px;color:var(--brand)">${t.term}</strong>
-        <span class="badge badge-gold">Analogy: ${t.analogy}</span>
+  document.getElementById("glossary-list").innerHTML = items.length
+    ? items.map(t => `
+      <div style="padding:12px 0;border-bottom:1px solid var(--border-subtle);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:14px;color:var(--g-blue)">${t.term}</strong>
+          <span class="badge badge-gold">Analogy: ${t.analogy}</span>
+        </div>
+        <p style="font-size:13.2px;color:var(--text-body);">${t.def}</p>
       </div>
-      <p style="font-size:13.5px;color:var(--text-secondary);">${t.def}</p>
-    </div>
-  `).join("");
+    `).join("")
+    : `<p style="padding:18px 0;color:var(--muted);font-size:13.5px;">No matching terms found.</p>`;
 }
 
-// Theme
+// Theme (Unified Light/Dark Segmented Toggle)
+function setThemeMode(mode) {
+  document.documentElement.setAttribute("data-theme", mode);
+  localStorage.setItem("marsh_theme", mode);
+  document.getElementById("seg-light")?.classList.toggle("active", mode === "light");
+  document.getElementById("seg-dark")?.classList.toggle("active", mode === "dark");
+}
+
 function toggleTheme() {
-  const root = document.documentElement;
-  const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-  root.setAttribute("data-theme", next);
-  localStorage.setItem("marsh_theme", next);
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  setThemeMode(cur === "light" ? "dark" : "light");
 }
 
 function toggleMobileSidebar() {
@@ -392,9 +532,16 @@ function closeMobileSidebar() {
   if (bd) bd.classList.remove("open");
 }
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeGlossary();
+    closeMobileSidebar();
+  }
+});
+
 document.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = localStorage.getItem("marsh_theme");
-  if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+  const savedTheme = localStorage.getItem("marsh_theme") || "light";
+  setThemeMode(savedTheme);
   renderSidebar();
   renderModule(0, false);
 });
